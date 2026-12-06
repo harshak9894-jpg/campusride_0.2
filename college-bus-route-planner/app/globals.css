@@ -1,0 +1,31 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import 'leaflet/dist/leaflet.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-manrope);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+}
+
+:root { color-scheme: light; --background: #f5f8fb; --foreground: #172d43; --border: #dce5ed; --ring: #78a9c8; }
+
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif; }
+button { cursor: pointer; }
+.font-display { font-family: var(--font-manrope), var(--font-inter), ui-sans-serif, sans-serif; }
+
+.map-grid { background-image: linear-gradient(rgba(155,184,202,.24) 1px, transparent 1px), linear-gradient(90deg, rgba(155,184,202,.24) 1px, transparent 1px); background-size: 42px 42px; }
+.graph-panel { background-image: radial-gradient(#c6d9e5 1px, transparent 1px); background-size: 18px 18px; }
+
+@media (max-width: 1023px) { .map-canvas { min-height: 560px; border-radius: 22px; } }
+@media (max-width: 640px) { .map-canvas { min-height: calc(100vh - 190px); border-radius: 18px; } }
